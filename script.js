@@ -1,7 +1,17 @@
-document.getElementById("predictionForm").addEventListener("submit", function (e) {
-    e.preventDefault();
+const temp = document.getElementById("temp");
+const atemp = document.getElementById("atemp");
 
-    // Dummy output (since GitHub Pages can't run ML)
-    document.getElementById("result").innerHTML =
-        "🔮 Predicted Bike Demand: <span style='color:green'>850</span>";
-});
+temp.oninput = () => {
+  document.getElementById("tempValue").innerText = temp.value;
+};
+
+atemp.oninput = () => {
+  document.getElementById("atempValue").innerText = atemp.value;
+};
+
+function predict() {
+  // Mock prediction (replace with API call later)
+  const prediction = Math.floor(500 + Math.random() * 1500);
+  document.getElementById("result").innerText =
+    `Predicted Bike Demand: ${prediction}`;
+}

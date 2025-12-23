@@ -1,26 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>ML Prediction App</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Bike Sharing Demand Prediction</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
-    <h1>🚲 Bike Demand Prediction</h1>
-    <p>Machine Learning Web Application</p>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>Input Features</h3>
 
-    <form id="predictionForm">
-        <input type="number" placeholder="Temperature (°C)" required>
-        <input type="number" placeholder="Humidity (%)" required>
-        <input type="number" placeholder="Wind Speed" required>
-        <input type="number" placeholder="Hour (0-23)" required>
+    <label>Season (1–4)</label>
+    <select id="season">
+      <option>1</option><option>2</option><option>3</option><option>4</option>
+    </select>
 
-        <button type="submit">Predict</button>
-    </form>
+    <label>Holiday</label>
+    <select id="holiday">
+      <option>0</option><option>1</option>
+    </select>
 
-    <div id="result"></div>
+    <label>Working Day</label>
+    <select id="workingday">
+      <option>0</option><option>1</option>
+    </select>
+
+    <label>Weather Situation (1–4)</label>
+    <select id="weather">
+      <option>1</option><option>2</option><option>3</option><option>4</option>
+    </select>
+
+    <label>Temperature (0–1)</label>
+    <input type="range" min="0" max="1" step="0.01" value="0.5" id="temp">
+    <span id="tempValue">0.50</span>
+
+    <label>Feels Like Temperature (0–1)</label>
+    <input type="range" min="0" max="1" step="0.01" value="0.5" id="atemp">
+    <span id="atempValue">0.50</span>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    <h1>🚴 Bike Sharing Demand Prediction</h1>
+    <p>
+      Predict the number of bikes that will be rented based on weather,
+      season, and other factors.
+    </p>
+
+    <button onclick="predict()">Predict Bike Demand</button>
+
+    <div id="result" class="result"></div>
+  </main>
 </div>
 
 <script src="script.js"></script>
